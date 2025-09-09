@@ -1,40 +1,46 @@
 const apiKey = "6fd21b9b77ac1a0a9759d66d442aea3c";
 const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+const unsplashUrl = "https://source.unsplash.com/1600x900/?";
 
 const searchBox = document.querySelector(".search input");
 const searchBtn = document.querySelector(".search button");
 const weatherIcon = document.querySelector(".weather-icon");
+const background = document.getElementById("background");
 
-async function checkWeather(city){
+async function checkWeather(city) {
     const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
 
-    if(response.status == 404){
+    if (response.status == 404) {
         document.querySelector(".error").style.display = "block";
         document.querySelector(".weather").style.display = "none";
-    }else{
+    } else {
         var data = await response.json();
-    
-    document.querySelector(".city").innerHTML = data.name;
-    document.querySelector(".temperature").innerHTML = Math.round(data.main.temp) + "°C";
-    document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
-    document.querySelector(".wind").innerHTML = data.wind.speed + "Km/h";
 
-    if(data.weather[0].main == "Clouds"){
-        weatherIcon.src = "images/clouds.png";
-    }else if(data.weather[0].main == "Clear"){
-        weatherIcon.src = "images/clear.png";
-    }else if(data.weather[0].main == "Rain"){
-        weatherIcon.src = "images/rain.png";
-    }else if(data.weather[0].main == "Drizzle"){
-        weatherIcon.src = "images/drizzle.png";
-    }else if(data.weather[0].main == "Mist"){
-        weatherIcon.src = "images/mist.png";
+        document.querySelector(".city").innerHTML = data.name;
+        document.querySelector(".temperature").innerHTML = Math.round(data.main.temp) + "°C";
+        document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+        document.querySelector(".wind").innerHTML = data.wind.speed + " Km/h";
+
+        if (data.weather[0].main == "Clouds") {
+            weatherIcon.src = "images/clouds.png";
+        } else if (data.weather[0].main == "Clear") {
+            weatherIcon.src = "images/clear.png";
+        } else if (data.weather[0].main == "Rain") {
+            weatherIcon.src = "images/rain.png";
+        } else if (data.weather[0].main == "Drizzle") {
+            weatherIcon.src = "images/drizzle.png";
+        } else if (data.weather[0].main == "Mist") {
+            weatherIcon.src = "images/mist.png";
+        }
+
+        // Full background image
+       background.style.backgroundImage = `url("https://source.unsplash.com/1600x900/?${city}")`;
+
+        document.querySelector(".weather").style.display = "block";
+        document.querySelector(".error").style.display = "none";
     }
-    document.querySelector(".weather").style.display = "block";
-    document.querySelector(".error").style.display = "none";
-    }
-    
 }
-searchBtn.addEventListener("click", ()=>{
+
+searchBtn.addEventListener("click", () => {
     checkWeather(searchBox.value);
 });

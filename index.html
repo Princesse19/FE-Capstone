@@ -7,15 +7,14 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://kit.fontawesome.com/8fee40d627.js" crossorigin="anonymous"></script>
 </head>
-<body>
+<body id="background">
     <header class="header">
-        <h1 class="page-name"><i class="fa-solid fa-cloud-bolt-sun" style="color: #fbff0b;"></i>Weather Forecast App</h1>
+        <h1 class="page-name"><i class="fa-solid fa-cloud-bolt-sun" style="color: #fbff0b;"></i> Weather Forecast App</h1>
     </header>
     <div class="card">
         <div class="search">
-            <input type="text" placeholder="Enter city name" 
-            spellcheck="false"/>
-            <button><img src="images/search.png" alt=""></button>
+            <input type="text" placeholder="Enter city name" spellcheck="false"/>
+            <button><img src="images/search.png" alt="search"></button>
         </div>
         <div class="error"><p>Invalid city name</p></div>
         <div class="weather">
@@ -27,7 +26,7 @@
                     <img src="images/humidity.png" alt="">
                     <div>
                         <p class="humidity" id="humidity">0%</p>
-                        <p>humidity</p>
+                        <p>Humidity</p>
                     </div>
                 </div>
                 <div class="col">
@@ -40,6 +39,7 @@
             </div>
         </div>
     </div>
+
     <script src="weather.js"></script>
 </body>
 </html>
